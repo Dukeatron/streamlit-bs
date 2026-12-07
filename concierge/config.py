@@ -1,0 +1,33 @@
+"""Every design value from Section 3.2 of the report, in one place."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCUMENTS_DIR = ROOT / "data" / "documents"
+INDEX_DIR = ROOT / "index"
+RESULTS_DIR = ROOT / "results"
+QUERIES_FILE = ROOT / "eval" / "queries.json"
+
+# Chunking. Sizes are in the embedding model's own tokens.
+CHUNK_TOKENS = 220
+CHUNK_OVERLAP = 40
+MODEL_MAX_TOKENS = 256  # MiniLM silently drops everything after this (AI error E1)
+
+# Retrieval
+EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+TOP_K = 4
+
+# Relevance gate: if the best chunk scores below this, decline without calling the LLM.
+# The report's starting value was 0.45 (assumption A2). Re-set to 0.39 from the test-set score
+# distribution, as the report planned; see results/EVALUATION.md.
+STARTING_THRESHOLD = 0.45
+THRESHOLD = 0.39
+
+# Generation.
+# The report specifies Gemini 2.5 Flash at temperature 0.1. Google retired that model on
+# 1 December 2026: requests to "gemini-2.5-flash" are now silently answered by
+# gemini-3.5-flash-lite. We name the real model so our results are honest about what ran.
+# That model ignores `temperature`, so we do not send it.
+# Source: https://ai.google.dev/gemini-api/docs/deprecations
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+DECLINE_MESSAGE = "I don't have that information. Please contact the front desk (dial 0)."

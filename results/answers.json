@@ -1,0 +1,51 @@
+[
+ {
+  "id": 21,
+  "fingerprint": "c332263e279216d5",
+  "status": "declined by gate",
+  "answer": "I don't have that information. Please contact the front desk (dial 0).",
+  "model": ""
+ },
+ {
+  "id": 24,
+  "fingerprint": "b27ebe307711c8ca",
+  "status": "declined by gate",
+  "answer": "I don't have that information. Please contact the front desk (dial 0).",
+  "model": ""
+ },
+ {
+  "id": 26,
+  "fingerprint": "165ce69a0c89d306",
+  "status": "declined by gate",
+  "answer": "I don't have that information. Please contact the front desk (dial 0).",
+  "model": ""
+ },
+ {
+  "id": 27,
+  "fingerprint": "6d6d04b57ec8ffb0",
+  "status": "declined by gate",
+  "answer": "I don't have that information. Please contact the front desk (dial 0).",
+  "model": ""
+ },
+ {
+  "id": 28,
+  "fingerprint": "44ebb72e51f0d7c7",
+  "status": "declined by gate",
+  "answer": "I don't have that information. Please contact the front desk (dial 0).",
+  "model": ""
+ },
+ {
+  "id": 29,
+  "fingerprint": "ba72c97ab25fcdbd",
+  "status": "declined by gate",
+  "answer": "I don't have that information. Please contact the front desk (dial 0).",
+  "model": ""
+ },
+ {
+  "id": 30,
+  "fingerprint": "ede70d3bc5542b73",
+  "status": "declined by gate",
+  "answer": "I don't have that information. Please contact the front desk (dial 0).",
+  "model": ""
+ }
+]
