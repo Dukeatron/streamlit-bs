@@ -14,9 +14,9 @@ GREETING = f"Hello, and welcome to Hotel Aurelia Grand. How may I help? You can 
 
 # (what the guest might say, our reply). If a message contains several, the earliest here wins.
 INTENTS = [
-    (r"(can|could|may) i (talk|speak) (to|with) (a |an |the )?(human|person|someone|somebody|staff|manager|agent|front desk|reception)"
-     r"|(talk|speak) (to|with) (a |an |the )?(human|person|someone|somebody|staff|manager|agent|front desk|reception)"
-     r"|i (want|need|would like) (to (talk|speak) (to|with) )?(a |an )?(human|person|manager|agent)",
+    (r"(can|could|may) i (talk|speak) (to|with) (a |an |the |your )?(human|person in charge|person|someone in charge|someone|somebody|staff|manager|supervisor|boss|owner|agent|front desk|reception)"
+     r"|(talk|speak) (to|with) (a |an |the |your )?(human|person in charge|person|someone in charge|someone|somebody|staff|manager|supervisor|boss|owner|agent|front desk|reception)"
+     r"|i (want|need|would like|wanna) (to )?((talk|speak) (to|with) |see )?(a |an |the |your )?(human|person in charge|person|someone in charge|staff|manager|supervisor|boss|owner|agent)",
      "Of course. Please dial 0 from your room to reach the front desk, which is open 24 hours."),
     (r"help|help me|i need (some )?help|i have a question|(can|could) (you|i) (help|ask)( me)?( you)?( something| a question)?"
      r"|what (can|do) you (do|know)|what can i ask( you)?|how (can|do) you help( me)?|how does this work",

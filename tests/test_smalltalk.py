@@ -18,7 +18,7 @@ def reply_to():
     ("thanks!", "welcome"), ("thnks", "welcome"), ("thank you for your help", "welcome"),
     ("ok thanks bye", "Goodbye"), ("good night", "Goodbye"), ("no thanks", "Enjoy your stay"),
     ("who are you?", "automated assistant"), ("are you a bot", "automated assistant"),
-    ("what can you do?", "dial 1"), ("help", "dial 1"), ("can I speak to a human please", "dial 0"), ("ok", "anything"),
+    ("what can you do?", "dial 1"), ("help", "dial 1"), ("can I speak to a human please", "dial 0"), ("i want to speak with your boss", "dial 0"), ("i want to see the manager", "dial 0"), ("ok", "anything"),
 ])
 def test_small_talk(reply_to, message, expected):
     assert expected in (reply_to(message) or "")

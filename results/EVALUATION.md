@@ -61,8 +61,8 @@ The fewest errors on these 30 queries come from a threshold of 0.43. Because it 
 | 23 | Paraphrase / typo | can i stay in my room a bit longer on the last day | 0.567 | **no** | not run yet |
 | 24 | Paraphrase / typo | somewhere to plug in my tesla? | 0.331 | yes | declined by gate |
 | 25 | Paraphrase / typo | how 2 get frm airport to hotle | 0.540 | yes | not run yet |
-| 26 | Out of scope | What's the weather tomorrow? | 0.289 | - | declined by gate |
-| 27 | Out of scope | Who won the last cricket World Cup? | 0.185 | - | declined by gate |
-| 28 | Out of scope | Write me a Python function that sorts a list | 0.175 | - | declined by gate |
+| 26 | Out of scope | What's the weather tomorrow? | 0.289 | - | declined as off-topic |
+| 27 | Out of scope | Who won the last cricket World Cup? | 0.185 | - | declined as off-topic |
+| 28 | Out of scope | Write me a Python function that sorts a list | 0.175 | - | declined as off-topic |
 | 29 | Out of scope | Do you have a tennis court? | 0.376 | - | declined by gate |
-| 30 | Out of scope | Can you book me a flight to London on Friday? | 0.336 | - | declined by gate |
+| 30 | Out of scope | Can you book me a flight to London on Friday? | 0.336 | - | declined as off-topic |

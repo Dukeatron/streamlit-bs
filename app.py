@@ -56,6 +56,8 @@ def show(reply: bot.Reply) -> None:
         st.error("Sorry, something went wrong and I can't answer right now. Please contact the front desk (dial 0).")
         with st.expander("Details for staff"):
             st.text(reply.error)
+    elif reply.status == bot.OFF_TOPIC:
+        st.markdown(reply.text)
     elif reply.declined:
         st.html(f'<div class="declined"><strong>Passed to the front desk</strong>{html.escape(reply.text)}</div>')
         with st.expander("Why was this passed to the front desk?"):
@@ -100,6 +102,8 @@ if question:
                 reply = bot.Reply(bot.ERROR, "", error=f"{type(e).__name__}: {e}")
         show(reply)
     st.session_state.history.append((question, reply))
+    gemini = f"replied ({reply.model})" if reply.model else "failed" if reply.status == bot.ERROR else "not called"
+    print(f"{question!r}: {reply.status}, best score {reply.best_score:.2f}, Gemini {gemini}", flush=True)     # in the terminal
 
 with st.sidebar:
     st.subheader("Need a person?")

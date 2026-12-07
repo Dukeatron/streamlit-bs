@@ -43,7 +43,7 @@ Get a free Gemini key at <https://aistudio.google.com/apikey> and paste it into 
 |---|---|
 | 1. Indexing: clean, chunk, embed, store | `concierge/preprocess.py`, `chunking.py`, `store.py` |
 | 2. Retrieval: fix typos, then find the 4 most similar chunks | `concierge/spelling.py`, `store.py` |
-| 3. Relevance gate | `concierge/bot.py` |
+| 3. Relevance gate, then off-topic or front desk | `concierge/bot.py`, `scope.py` |
 | 4. Generation with the v3 prompt | `concierge/llm.py` |
 | 5. Interface | `app.py` |
 | 6. Evaluation | `eval/queries.json`, `scripts/evaluate.py` |
@@ -62,6 +62,7 @@ Every design value (chunk size, threshold, model and so on) is in `concierge/con
 | Nothing about typos | Spelling is corrected before searching | The embedding model cannot read misspelled words, so "wen is brekfast" was refused. Corrections only go towards words in the hotel's documents. Gemini still sees what the guest typed. |
 | Nothing about small talk | Fixed replies to greetings, thanks and goodbyes | The relevance gate was sending "hello" to the front desk. No LLM call, so nothing can be invented. |
 | One vector per chunk | Also one per table row and per question heading | A whole menu or FAQ answer in one vector was too diluted to match "how much is a beer" or "i'm hungry", so the gate refused them. Tables still stay in one chunk, as planned. |
+| Every decline goes to the front desk | Off-topic questions are politely declined instead | Reception cannot help with "who won the cricket?". Guests with a hotel need the documents don't cover, including emergencies, still get the front desk. |
 | About 10 documents, 30 pages, 110 chunks | 11 documents, 30 pages, 127 chunks | Final counts from the indexing script. A rooms guide and five FAQ entries were added after testing, because "Where can I sleep?" had no answer. |
 | 40-token overlap | Built, but never triggered | Every section fits within 220 tokens, so none is split. |
 

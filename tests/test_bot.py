@@ -67,8 +67,10 @@ def test_answer_uses_v3_prompt_and_retrieved_chunks(store):
 
 def test_gate_declines_without_calling_the_llm(store):
     fake = FakeLLM()
-    reply = bot.Concierge(store, fake).ask("Who won the last cricket World Cup?")
+    reply = bot.Concierge(store, fake).ask("Do you have a tennis court?")
     assert reply.status == bot.DECLINED_BY_GATE and reply.text == config.DECLINE_MESSAGE
+    reply = bot.Concierge(store, fake).ask("Who won the last cricket World Cup?")
+    assert reply.status == bot.OFF_TOPIC and reply.text == config.OFF_TOPIC_MESSAGE and reply.declined
     assert fake.calls == []
 
 
@@ -78,6 +80,12 @@ def test_gate_boundary(store, monkeypatch):
     assert bot.Concierge(store, FakeLLM()).ask("What time is checkout?").status == bot.ANSWERED
     monkeypatch.setattr(config, "THRESHOLD", score + 0.001)
     assert bot.Concierge(store, FakeLLM()).ask("What time is checkout?").status == bot.DECLINED_BY_GATE
+
+
+def test_off_topic_question_declined_by_the_llm_is_not_sent_to_reception(store, monkeypatch):
+    monkeypatch.setattr(config, "THRESHOLD", 0)
+    reply = bot.Concierge(store, FakeLLM(config.DECLINE_MESSAGE)).ask("Tell me a joke")
+    assert reply.status == bot.OFF_TOPIC and "front desk" not in reply.text
 
 
 def test_llm_decline_is_recognised(store):

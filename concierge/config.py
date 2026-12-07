@@ -34,4 +34,8 @@ FALLBACK_THRESHOLD = 0.50
 # Source: https://ai.google.dev/gemini-api/docs/deprecations
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 
+# For questions that have nothing to do with the hotel, which reception could not help with either.
+OFF_TOPIC_MESSAGE = ("I can only help with questions about your stay at Hotel Aurelia Grand, so I'm unable to answer that. "
+                     "Is there anything you'd like to know about the hotel?")
+
 DECLINE_MESSAGE = "I don't have that information. Please contact the front desk (dial 0)."

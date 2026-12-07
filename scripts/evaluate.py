@@ -68,7 +68,7 @@ def leave_one_out(scored: list[tuple[dict, float]]) -> int:
 def fingerprint(question: str, sources) -> str:
     """Changes whenever anything that could change the answer changes, so old answers are not reused."""
     message = llm.with_context(question, [c for c, _ in sources])
-    key = f"{config.GEMINI_MODEL}|{config.THRESHOLD}|{llm.PROMPT_V3}|{message}"
+    key = f"{config.GEMINI_MODEL}|{config.THRESHOLD}|{llm.PROMPT_V3}|{config.OFF_TOPIC_MESSAGE}|{message}"
     return hashlib.sha256(key.encode()).hexdigest()[:16]
 
 

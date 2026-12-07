@@ -47,8 +47,14 @@ def test_example_button_asks_the_question_once(app):
     assert len(at.session_state.history) == 1 and "Checkout is at 11:00 AM." in page(at)
 
 
-def test_gate_decline(app):
+def test_off_topic_does_not_mention_the_front_desk(app):
     at = app().chat_input[0].set_value("What's the weather tomorrow?").run()
+    assert config.OFF_TOPIC_MESSAGE in page(at) and not at.expander
+    assert "Passed to the front desk" not in page(at) and "contact the front desk" not in page(at)
+
+
+def test_gate_decline(app):
+    at = app().chat_input[0].set_value("Do you have a tennis court?").run()
     assert "I don&#x27;t have that information" in page(at) and "was not called" in page(at)
 
 

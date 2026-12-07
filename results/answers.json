@@ -1,44 +1,44 @@
 [
  {
   "id": 24,
-  "fingerprint": "59e38a53a0ba33a4",
+  "fingerprint": "b29e2aa2acaf1dba",
   "status": "declined by gate",
   "answer": "I don't have that information. Please contact the front desk (dial 0).",
   "model": ""
  },
  {
   "id": 26,
-  "fingerprint": "8efd61e7f3d5db7e",
-  "status": "declined by gate",
-  "answer": "I don't have that information. Please contact the front desk (dial 0).",
+  "fingerprint": "08eb28130fa17624",
+  "status": "declined as off-topic",
+  "answer": "I can only help with questions about your stay at Hotel Aurelia Grand, so I'm unable to answer that. Is there anything you'd like to know about the hotel?",
   "model": ""
  },
  {
   "id": 27,
-  "fingerprint": "43dc176b7ee43468",
-  "status": "declined by gate",
-  "answer": "I don't have that information. Please contact the front desk (dial 0).",
+  "fingerprint": "21fd96555fbee9cd",
+  "status": "declined as off-topic",
+  "answer": "I can only help with questions about your stay at Hotel Aurelia Grand, so I'm unable to answer that. Is there anything you'd like to know about the hotel?",
   "model": ""
  },
  {
   "id": 28,
-  "fingerprint": "bf676961d71f34bc",
-  "status": "declined by gate",
-  "answer": "I don't have that information. Please contact the front desk (dial 0).",
+  "fingerprint": "51ffa694bcfc4232",
+  "status": "declined as off-topic",
+  "answer": "I can only help with questions about your stay at Hotel Aurelia Grand, so I'm unable to answer that. Is there anything you'd like to know about the hotel?",
   "model": ""
  },
  {
   "id": 29,
-  "fingerprint": "93c36da261481ca3",
+  "fingerprint": "0847d2e91a57e9cb",
   "status": "declined by gate",
   "answer": "I don't have that information. Please contact the front desk (dial 0).",
   "model": ""
  },
  {
   "id": 30,
-  "fingerprint": "d3ee0f7d99b68c23",
-  "status": "declined by gate",
-  "answer": "I don't have that information. Please contact the front desk (dial 0).",
+  "fingerprint": "728e5dde3cd2f11a",
+  "status": "declined as off-topic",
+  "answer": "I can only help with questions about your stay at Hotel Aurelia Grand, so I'm unable to answer that. Is there anything you'd like to know about the hotel?",
   "model": ""
  }
 ]

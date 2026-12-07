@@ -2,13 +2,14 @@
 import logging
 from dataclasses import dataclass, field
 
-from . import config, llm, smalltalk
+from . import config, llm, scope, smalltalk
 from .chunking import Chunk
 from .store import VectorStore
 
 ANSWERED = "answered"
 DECLINED_BY_GATE = "declined by gate"       # best score below the threshold; the LLM was not called
 DECLINED_BY_LLM = "declined by prompt rule"  # the LLM found no answer in the context
+OFF_TOPIC = "declined as off-topic"           # nothing to do with the hotel, so no mention of the front desk
 SMALL_TALK = "small talk"                    # a greeting or similar; no search and no LLM call
 ERROR = "error"
 
@@ -23,7 +24,7 @@ class Reply:
 
     @property
     def declined(self) -> bool:
-        return self.status in (DECLINED_BY_GATE, DECLINED_BY_LLM)
+        return self.status in (DECLINED_BY_GATE, DECLINED_BY_LLM, OFF_TOPIC)
 
     @property
     def best_score(self) -> float:
@@ -52,7 +53,7 @@ class Concierge:
 
         # Relevance gate: nothing similar enough, so decline without calling the LLM.
         if not sources or sources[0][1] < config.THRESHOLD:
-            return Reply(DECLINED_BY_GATE, config.DECLINE_MESSAGE, sources)
+            return self._decline(DECLINED_BY_GATE, question, sources)
 
         message = llm.with_context(question, [chunk for chunk, _ in sources])
         try:
@@ -61,5 +62,11 @@ class Concierge:
             logging.getLogger(__name__).warning("Gemini failed on %r: %s", question, e)     # shows in the terminal
             return Reply(ERROR, "", sources, error=str(e))
         if is_decline(text):
-            return Reply(DECLINED_BY_LLM, config.DECLINE_MESSAGE, sources, model)
+            return self._decline(DECLINED_BY_LLM, question, sources, model)
         return Reply(ANSWERED, text, sources, model)
+
+    @staticmethod
+    def _decline(status: str, question: str, sources, model: str = "") -> Reply:
+        if scope.is_off_topic(question):
+            return Reply(OFF_TOPIC, config.OFF_TOPIC_MESSAGE, sources, model)
+        return Reply(status, config.DECLINE_MESSAGE, sources, model)
