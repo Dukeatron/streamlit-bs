@@ -1,12 +1,5 @@
 [
  {
-  "id": 21,
-  "fingerprint": "c332263e279216d5",
-  "status": "declined by gate",
-  "answer": "I don't have that information. Please contact the front desk (dial 0).",
-  "model": ""
- },
- {
   "id": 24,
   "fingerprint": "b27ebe307711c8ca",
   "status": "declined by gate",

@@ -1,13 +1,14 @@
 """Steps 2 to 4 joined together: question in, reply out."""
 from dataclasses import dataclass, field
 
-from . import config, llm
+from . import config, llm, smalltalk
 from .chunking import Chunk
 from .store import VectorStore
 
 ANSWERED = "answered"
 DECLINED_BY_GATE = "declined by gate"       # best score below the threshold; the LLM was not called
 DECLINED_BY_LLM = "declined by prompt rule"  # the LLM found no answer in the context
+SMALL_TALK = "small talk"                    # a greeting or similar; no search and no LLM call
 ERROR = "error"
 
 
@@ -44,6 +45,8 @@ class Concierge:
         question = question.strip()
         if not question:
             raise ValueError("The question is empty.")
+        if chat := smalltalk.reply_to(question, self.store.speller.knows):
+            return Reply(SMALL_TALK, chat)
         sources = self.store.search(question)
 
         # Relevance gate: nothing similar enough, so decline without calling the LLM.

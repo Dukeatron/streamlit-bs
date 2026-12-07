@@ -10,6 +10,7 @@ from sentence_transformers import SentenceTransformer
 from . import config
 from .chunking import Chunk, chunk_document
 from .preprocess import load_documents
+from .spelling import Speller
 
 INDEX_FILE = config.INDEX_DIR / "faiss.index"
 CHUNKS_FILE = config.INDEX_DIR / "chunks.json"
@@ -63,7 +64,11 @@ class VectorStore:
         """Load the saved index (building it on first use), or index `chunks` in memory."""
         if chunks is not None:
             self.chunks, self.index = chunks, make_index(chunks)
-            return
+        else:
+            self._load()
+        self.speller = Speller([c.embedding_text for c in self.chunks], embedder().tokenizer.get_vocab())
+
+    def _load(self) -> None:
         if not (INDEX_FILE.exists() and CHUNKS_FILE.exists()):
             build_index()
         self.index = faiss.read_index(str(INDEX_FILE))
@@ -72,5 +77,8 @@ class VectorStore:
             raise RuntimeError("The index is out of date. Run: python scripts/build_index.py")
 
     def search(self, question: str, k: int = config.TOP_K) -> list[tuple[Chunk, float]]:
-        scores, ids = self.index.search(embed([question]), k)
-        return [(self.chunks[i], float(s)) for i, s in zip(ids[0], scores[0]) if i >= 0]
+        """The k best chunks for the question as typed or with its typos fixed, whichever scores higher."""
+        versions = list(dict.fromkeys([question, self.speller.fix(question)]))
+        scores, ids = self.index.search(embed(versions), k)
+        best = scores[:, 0].argmax()
+        return [(self.chunks[i], float(s)) for i, s in zip(ids[best], scores[best]) if i >= 0]

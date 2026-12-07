@@ -56,7 +56,8 @@ def show(reply: bot.Reply) -> None:
                 st.write("The hotel's documents mention related topics, but the AI model did not find the answer in them.")
     else:
         st.markdown(reply.text)
-        show_sources(reply, f"Sources ({len(reply.sources)})")
+        if reply.sources:       # small talk has none
+            show_sources(reply, f"Sources ({len(reply.sources)})")
 
 
 # --- The conversation --------------------------------------------------------------------

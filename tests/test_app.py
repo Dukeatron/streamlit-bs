@@ -52,6 +52,12 @@ def test_gate_decline(app):
     assert "I don&#x27;t have that information" in page(at) and "was not called" in page(at)
 
 
+def test_small_talk_has_no_sources(app):
+    at = app().chat_input[0].set_value("hello").run()
+    assert not at.exception
+    assert "welcome to Hotel Aurelia Grand" in page(at) and not at.expander
+
+
 def test_llm_decline(app):
     at = app(config.DECLINE_MESSAGE).chat_input[0].set_value("What time is checkout?").run()
     assert "I don&#x27;t have that information" in page(at) and "did not find the answer" in page(at)

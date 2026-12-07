@@ -42,11 +42,13 @@ Get a free Gemini key at <https://aistudio.google.com/apikey> and paste it into 
 | Step in the report (3.1) | Code |
 |---|---|
 | 1. Indexing: clean, chunk, embed, store | `concierge/preprocess.py`, `chunking.py`, `store.py` |
-| 2. Retrieval: 4 most similar chunks | `concierge/store.py` |
+| 2. Retrieval: fix typos, then find the 4 most similar chunks | `concierge/spelling.py`, `store.py` |
 | 3. Relevance gate | `concierge/bot.py` |
 | 4. Generation with the v3 prompt | `concierge/llm.py` |
 | 5. Interface | `app.py` |
 | 6. Evaluation | `eval/queries.json`, `scripts/evaluate.py` |
+
+Greetings, thanks and similar messages get a fixed reply from `concierge/smalltalk.py` and skip all of these steps.
 
 Every design value (chunk size, threshold, model and so on) is in `concierge/config.py`.
 
@@ -57,6 +59,8 @@ Every design value (chunk size, threshold, model and so on) is in `concierge/con
 | Gemini 2.5 Flash | Gemini 3.5 Flash-Lite | [Google retired 2.5 Flash on 1 December 2026](https://ai.google.dev/gemini-api/docs/deprecations) and silently sends its requests to 3.5 Flash-Lite. Naming the real model keeps the results honest. |
 | Temperature 0.1 | Not set | [3.5 Flash-Lite ignores temperature](https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.6#sampling-parameter-deprecation). |
 | Threshold 0.45 (starting value) | 0.39 | Re-set from the test-set scores, as the report planned. See `results/EVALUATION.md`. |
+| Nothing about typos | Spelling is corrected before searching | The embedding model cannot read misspelled words, so "wen is brekfast" was refused. Corrections only go towards words in the hotel's documents. Gemini still sees what the guest typed. |
+| Nothing about small talk | Fixed replies to greetings, thanks and goodbyes | The relevance gate was sending "hello" to the front desk. No LLM call, so nothing can be invented. |
 | About 30 pages, about 110 chunks | 28 pages, 114 chunks | Final counts from the indexing script. |
 | 40-token overlap | Built, but never triggered | Every section fits within 220 tokens, so none is split. |
 
