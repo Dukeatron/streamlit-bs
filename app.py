@@ -42,7 +42,16 @@ def show_sources(reply: bot.Reply, label: str) -> None:
 
 
 def show(reply: bot.Reply) -> None:
-    if reply.status == bot.ERROR:
+    if reply.status == bot.ERROR and reply.sources:
+        # Gemini failed, but the search worked: show the guest the hotel's own words instead.
+        st.markdown("Here is what the hotel's documents say:")
+        for chunk, _ in reply.sources[:2]:
+            st.markdown(f"**{chunk.section}** · {chunk.file}")
+            st.markdown(chunk.text.replace("\n", "  \n"))
+        st.caption("Still unsure? Dial 0 for the front desk.")
+        with st.expander("Details for staff"):
+            st.text(f"The AI model could not be reached, so the documents are shown instead. {reply.error}")
+    elif reply.status == bot.ERROR:
         st.error("Sorry, something went wrong and I can't answer right now. Please contact the front desk (dial 0).")
         with st.expander("Details for staff"):
             st.text(reply.error)

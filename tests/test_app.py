@@ -63,10 +63,19 @@ def test_llm_decline(app):
     assert "I don&#x27;t have that information" in page(at) and "did not find the answer" in page(at)
 
 
-def test_error_state(app):
-    at = app(error="limit reached").chat_input[0].set_value("What time is checkout?").run()
+def test_llm_failure_shows_the_hotel_documents(app):
+    at = app(error="limit reached").chat_input[0].set_value("How do I connect to the Wi-Fi?").run()
+    assert not at.exception and not at.error
+    assert "AureliaGuest" in page(at) and "Dial 0" in page(at) and "limit reached" in page(at)
+
+
+def test_error_state(app, monkeypatch):
+    def broken(self, question):
+        raise RuntimeError("no index")
+    monkeypatch.setattr(bot.Concierge, "ask", broken)
+    at = app().chat_input[0].set_value("What time is checkout?").run()
     assert not at.exception
-    assert "dial 0" in at.error[0].value and "limit reached" in page(at)
+    assert "dial 0" in at.error[0].value and "no index" in page(at)
 
 
 def test_history_and_reset(app):

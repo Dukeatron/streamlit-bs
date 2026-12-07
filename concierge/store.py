@@ -18,7 +18,10 @@ CHUNKS_FILE = config.INDEX_DIR / "chunks.json"
 
 @lru_cache(maxsize=1)
 def embedder() -> SentenceTransformer:
-    return SentenceTransformer(config.EMBEDDING_MODEL)
+    try:        # the copy already on this computer, so a poor connection cannot stop the app starting
+        return SentenceTransformer(config.EMBEDDING_MODEL, local_files_only=True)
+    except Exception:
+        return SentenceTransformer(config.EMBEDDING_MODEL)
 
 
 def count_tokens(text: str) -> int:
