@@ -25,6 +25,17 @@ class Chunk:
         return f"{self.title}: {self.section}\n{self.text}"
 
     @property
+    def table_rows(self) -> list[str]:
+        """Each table row with the section name, e.g. "Drinks: Local beer, 330 ml | INR 420"."""
+        rows, in_table = [], False
+        for line in self.text.split("\n"):
+            is_row = " | " in line
+            if is_row and in_table:     # the first row of a table is its column headings
+                rows.append(f"{self.section}: {line}")
+            in_table = is_row
+        return rows
+
+    @property
     def citation(self) -> str:
         return f"[{self.file}, {self.section}]"
 

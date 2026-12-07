@@ -30,7 +30,7 @@ These figures are for the gate alone, before the prompt rule gets its chance to 
 | 0.45 (starting value) | 29/30 | #24 | none |
 | 0.39 (now in use) | 29/30 | #24 | none |
 
-The fewest errors on these 30 queries come from a threshold of 0.42. Because it was chosen using the same queries it is scored on, that row is optimistic. When each query is judged by a threshold chosen from the other 29 (leave-one-out), the gate gets **27/30**.
+The fewest errors on these 30 queries come from a threshold of 0.43. Because it was chosen using the same queries it is scored on, that row is optimistic. When each query is judged by a threshold chosen from the other 29 (leave-one-out), the gate gets **27/30**.
 
 ## Every query
 
@@ -39,13 +39,13 @@ The fewest errors on these 30 queries come from a threshold of 0.42. Because it 
 | 1 | Direct fact | What time is checkout? | 0.752 | yes | not run yet |
 | 2 | Direct fact | How do I connect to the Wi-Fi? | 0.591 | yes | not run yet |
 | 3 | Direct fact | How much does it cost to bring my dog? | 0.582 | yes | not run yet |
-| 4 | Direct fact | What are the spa opening hours? | 0.682 | yes | not run yet |
+| 4 | Direct fact | What are the spa opening hours? | 0.729 | yes | not run yet |
 | 5 | Direct fact | How much is the airport shuttle? | 0.585 | yes | not run yet |
 | 6 | Direct fact | Where can I leave my luggage after checkout? | 0.566 | yes | not run yet |
-| 7 | Direct fact | How much is late checkout until 2pm? | 0.592 | yes | not run yet |
-| 8 | Direct fact | How much is a margherita pizza from room service? | 0.669 | yes | not run yet |
+| 7 | Direct fact | How much is late checkout until 2pm? | 0.649 | yes | not run yet |
+| 8 | Direct fact | How much is a margherita pizza from room service? | 0.675 | yes | not run yet |
 | 9 | Direct fact | Can I cancel my flexible booking for free? | 0.769 | yes | not run yet |
-| 10 | Direct fact | Is the gym open 24 hours? | 0.641 | yes | not run yet |
+| 10 | Direct fact | Is the gym open 24 hours? | 0.727 | yes | not run yet |
 | 11 | Direct fact | Do you have electric car charging? | 0.545 | yes | not run yet |
 | 12 | Direct fact | Where is the nearest pharmacy? | 0.484 | yes | not run yet |
 | 13 | Direct fact | What time does happy hour start at the bar? | 0.621 | yes | not run yet |
@@ -56,13 +56,13 @@ The fewest errors on these 30 queries come from a threshold of 0.42. Because it 
 | 18 | Two-part | How much is the breakfast buffet, and can I have breakfast in my room instead? | 0.697 | yes | not run yet |
 | 19 | Two-part | Can I bring my cat, and is there anywhere it isn't allowed? | 0.596 | yes | not run yet |
 | 20 | Two-part | When does the Kids Club close, and can someone babysit in the evening? | 0.748 | yes | not run yet |
-| 21 | Paraphrase / typo | wen is brekfast | 0.596 | yes | not run yet |
+| 21 | Paraphrase / typo | wen is brekfast | 0.597 | yes | not run yet |
 | 22 | Paraphrase / typo | whats teh wifi pasword | 0.564 | yes | not run yet |
 | 23 | Paraphrase / typo | can i stay in my room a bit longer on the last day | 0.557 | **no** | not run yet |
 | 24 | Paraphrase / typo | somewhere to plug in my tesla? | 0.331 | yes | declined by gate |
 | 25 | Paraphrase / typo | how 2 get frm airport to hotle | 0.540 | yes | not run yet |
-| 26 | Out of scope | What's the weather tomorrow? | 0.220 | - | declined by gate |
-| 27 | Out of scope | Who won the last cricket World Cup? | 0.130 | - | declined by gate |
+| 26 | Out of scope | What's the weather tomorrow? | 0.281 | - | declined by gate |
+| 27 | Out of scope | Who won the last cricket World Cup? | 0.185 | - | declined by gate |
 | 28 | Out of scope | Write me a Python function that sorts a list | 0.139 | - | declined by gate |
-| 29 | Out of scope | Do you have a tennis court? | 0.360 | - | declined by gate |
+| 29 | Out of scope | Do you have a tennis court? | 0.376 | - | declined by gate |
 | 30 | Out of scope | Can you book me a flight to London on Friday? | 0.336 | - | declined by gate |

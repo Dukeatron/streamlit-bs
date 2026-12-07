@@ -61,6 +61,7 @@ Every design value (chunk size, threshold, model and so on) is in `concierge/con
 | Threshold 0.45 (starting value) | 0.39 | Re-set from the test-set scores, as the report planned. See `results/EVALUATION.md`. |
 | Nothing about typos | Spelling is corrected before searching | The embedding model cannot read misspelled words, so "wen is brekfast" was refused. Corrections only go towards words in the hotel's documents. Gemini still sees what the guest typed. |
 | Nothing about small talk | Fixed replies to greetings, thanks and goodbyes | The relevance gate was sending "hello" to the front desk. No LLM call, so nothing can be invented. |
+| One vector per chunk | Also one per table row | A whole menu in one vector was too diluted to match "how much is a beer", so the gate refused it. Tables still stay in one chunk, as planned. |
 | About 30 pages, about 110 chunks | 28 pages, 114 chunks | Final counts from the indexing script. |
 | 40-token overlap | Built, but never triggered | Every section fits within 220 tokens, so none is split. |
 

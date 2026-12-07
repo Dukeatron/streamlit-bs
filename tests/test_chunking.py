@@ -1,7 +1,7 @@
 import pytest
 
 from concierge import config
-from concierge.chunking import _overlap, chunk_document, split_section
+from concierge.chunking import Chunk, _overlap, chunk_document, split_section
 from concierge.preprocess import Document, Section, load_documents
 from concierge.store import count_tokens
 
@@ -35,6 +35,11 @@ def test_table_is_never_split():
     table = "\n".join(f"dish {i} | {i}" for i in range(20))
     chunks = split_section(Section("S", [("text", LONG), ("table", table)]), 100, words)
     assert sum(table in c for c in chunks) == 1
+
+
+def test_table_rows_leave_out_headings_and_text():
+    c = Chunk("id", "f", "Drinks", "t", "2026-01-01", "Served all day.\nItem | Price\nBeer | INR 420\nTea | INR 200\nDial 6.")
+    assert c.table_rows == ["Drinks: Beer | INR 420", "Drinks: Tea | INR 200"]
 
 
 def test_oversized_table_fails_loudly():

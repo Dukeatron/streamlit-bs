@@ -34,6 +34,21 @@ def test_search_returns_four_best_first(store):
     assert len(results) == 4 and scores == sorted(scores, reverse=True)
 
 
+@pytest.mark.parametrize("question, section", [
+    ("How much does it cost to bring my dog?", "Pet fees and deposit"), ("how much is a beer", "Drinks"),
+    ("how much is a burger", "Salads and sandwiches"), ("how much to wash a shirt", "Laundry and dry cleaning"),
+    ("how much does it cost to get a facial", "Spa treatments and prices"),
+])
+def test_price_questions_pass_the_gate_and_find_the_price(store, question, section):
+    results = store.search(question)
+    assert results[0][1] >= config.THRESHOLD and section in [c.section for c, _ in results]
+
+
+def test_search_never_repeats_a_chunk(store):
+    for q in ["room service drinks", "spa massage prices", "how much is laundry"]:
+        assert len({c.id for c, _ in store.search(q)}) == 4
+
+
 def test_answer_uses_v3_prompt_and_retrieved_chunks(store):
     fake = FakeLLM()
     reply = bot.Concierge(store, fake).ask("What time is checkout?")

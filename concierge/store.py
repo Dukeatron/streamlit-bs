@@ -30,8 +30,15 @@ def embed(texts: list[str]) -> np.ndarray:
     return embedder().encode(texts, normalize_embeddings=True, show_progress_bar=False).astype("float32")
 
 
+def searchable(chunks: list[Chunk]) -> list[tuple[str, int]]:
+    """Every text to embed, with the position of the chunk it leads to: each whole chunk, then each
+    table row. One vector for a whole menu is too diluted to match "how much is a beer"."""
+    whole = [(c.embedding_text, i) for i, c in enumerate(chunks)]
+    return whole + [(row, i) for i, c in enumerate(chunks) for row in c.table_rows]
+
+
 def make_index(chunks: list[Chunk]) -> faiss.Index:
-    vectors = embed([c.embedding_text for c in chunks])
+    vectors = embed([text for text, _ in searchable(chunks)])
     index = faiss.IndexFlatIP(vectors.shape[1])
     index.add(vectors)
     return index
@@ -52,6 +59,7 @@ def build_index() -> dict:
         "pages": sum(d.pages for d in current),
         "sections": sum(len(d.sections) for d in current),
         "chunks": len(chunks),
+        "vectors": index.ntotal,
         "dimensions": index.d,
         "tokens_mean": round(sum(tokens) / len(tokens)),
         "tokens_max": max(tokens),
@@ -66,19 +74,27 @@ class VectorStore:
             self.chunks, self.index = chunks, make_index(chunks)
         else:
             self._load()
+        self.owners = [i for _, i in searchable(self.chunks)]       # vector -> its chunk
         self.speller = Speller([c.embedding_text for c in self.chunks], embedder().tokenizer.get_vocab())
 
     def _load(self) -> None:
         if not (INDEX_FILE.exists() and CHUNKS_FILE.exists()):
             build_index()
+        self._read()
+        if self.index.ntotal != len(searchable(self.chunks)):       # saved by an older version of this code
+            build_index()
+            self._read()
+
+    def _read(self) -> None:
         self.index = faiss.read_index(str(INDEX_FILE))
         self.chunks = [Chunk(**c) for c in json.loads(CHUNKS_FILE.read_text())]
-        if self.index.ntotal != len(self.chunks):
-            raise RuntimeError("The index is out of date. Run: python scripts/build_index.py")
 
     def search(self, question: str, k: int = config.TOP_K) -> list[tuple[Chunk, float]]:
         """The k best chunks for the question as typed or with its typos fixed, whichever scores higher."""
         versions = list(dict.fromkeys([question, self.speller.fix(question)]))
-        scores, ids = self.index.search(embed(versions), k)
+        scores, ids = self.index.search(embed(versions), self.index.ntotal)
         best = scores[:, 0].argmax()
-        return [(self.chunks[i], float(s)) for i, s in zip(ids[best], scores[best]) if i >= 0]
+        found: dict[int, float] = {}        # best first, so a chunk keeps its highest score
+        for i, score in zip(ids[best], scores[best]):
+            found.setdefault(self.owners[i], float(score))
+        return [(self.chunks[i], score) for i, score in list(found.items())[:k]]
