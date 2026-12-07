@@ -1,9 +1,11 @@
 """Step 5 - The guest-facing chat.    streamlit run app.py"""
+import hashlib
 import html
+import os
 
 import streamlit as st
 
-from concierge import bot, config
+from concierge import bot, config, llm
 
 st.set_page_config(page_title="The Always-On Concierge", page_icon="🛎️", layout="centered")
 
@@ -29,9 +31,26 @@ st.html("""<style>
 <div class="synthetic"><b>Synthetic demo.</b> Hotel Aurelia Grand is fictional, and so is all the information about it.</div>""")
 
 
-@st.cache_resource(show_spinner="Opening the concierge desk…")
-def concierge() -> bot.Concierge:
+if not llm.api_key():       # hosted: the key comes from Streamlit's Secrets, because .env is never uploaded
+    try:
+        os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
+    except (KeyError, FileNotFoundError):
+        pass
+
+
+def version() -> str:
+    """Changes when the code or the hotel's documents do, so that pushing an update replaces the cached bot."""
+    files = sorted([*(config.ROOT / "concierge").glob("*.py"), *config.DOCUMENTS_DIR.glob("*.pdf")])
+    return hashlib.sha256(b"".join(f.read_bytes() for f in files)).hexdigest()
+
+
+@st.cache_resource(show_spinner="Opening the concierge desk…", max_entries=1)
+def load_concierge(version: str) -> bot.Concierge:
     return bot.Concierge()
+
+
+def concierge() -> bot.Concierge:
+    return load_concierge(version())
 
 
 def show_sources(reply: bot.Reply, label: str) -> None:
@@ -106,6 +125,8 @@ if question:
     print(f"{question!r}: {reply.status}, best score {reply.best_score:.2f}, Gemini {gemini}", flush=True)     # in the terminal
 
 with st.sidebar:
+    if not llm.api_key():
+        st.warning("Gemini is not connected, so answers are limited. Add GEMINI_API_KEY in this app's Settings > Secrets.")
     st.subheader("Need a person?")
     st.write("Dial **0** from your room. The front desk is open 24 hours.")
     if st.button("Start a new conversation", disabled=not st.session_state.history):

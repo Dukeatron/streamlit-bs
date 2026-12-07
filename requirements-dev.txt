@@ -1,0 +1,4 @@
+# Also needed to regenerate the PDFs and run the tests
+-r requirements.txt
+reportlab==5.1.3
+pytest==9.2.0

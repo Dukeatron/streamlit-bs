@@ -13,11 +13,23 @@ Needs Python 3.12.
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 cp .env.example .env
 ```
 
 Get a free Gemini key at <https://aistudio.google.com/apikey> and paste it into `.env`.
+
+## Host it on Streamlit Community Cloud
+
+1. Push this folder to GitHub. `.env` is never uploaded, so the key has to be added in step 3.
+2. At <https://share.streamlit.io>, choose **Create app**, pick the repository, branch `main` and file `app.py`.
+3. Open **Advanced settings**, choose **Python 3.12**, and paste this under **Secrets**:
+   ```toml
+   GEMINI_API_KEY = "your key"
+   ```
+4. Deploy. The first start takes a few minutes; later pushes update the app by themselves.
+
+If the sidebar says "Gemini is not connected", the secret is missing: **Manage app > Settings > Secrets**, then **Reboot**.
 
 ## Run
 

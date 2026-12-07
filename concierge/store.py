@@ -1,7 +1,9 @@
 """Steps 1c and 2 - Embed chunks, store them in FAISS, and find the 4 most similar."""
+import hashlib
 import json
 from dataclasses import asdict
 from functools import lru_cache
+from pathlib import Path
 
 import faiss
 import numpy as np
@@ -14,6 +16,7 @@ from .spelling import Speller
 
 INDEX_FILE = config.INDEX_DIR / "faiss.index"
 CHUNKS_FILE = config.INDEX_DIR / "chunks.json"
+STAMP_FILE = config.INDEX_DIR / "built_from.txt"
 
 
 @lru_cache(maxsize=1)
@@ -49,6 +52,13 @@ def make_index(chunks: list[Chunk]) -> faiss.Index:
     return index
 
 
+def stamp() -> str:
+    """Identifies the documents and code an index was built from, so an out-of-date one is noticed."""
+    code = [Path(__file__).parent / f for f in ("config.py", "preprocess.py", "chunking.py", "store.py")]
+    files = code + sorted(config.DOCUMENTS_DIR.glob("*.pdf"))
+    return hashlib.sha256(b"".join(f.name.encode() + f.read_bytes() for f in files)).hexdigest()
+
+
 def build_index() -> dict:
     """Read, clean, chunk, embed and save. Returns the counts the report asks for."""
     current, superseded = load_documents(config.DOCUMENTS_DIR)
@@ -58,6 +68,7 @@ def build_index() -> dict:
     config.INDEX_DIR.mkdir(exist_ok=True)
     faiss.write_index(index, str(INDEX_FILE))
     CHUNKS_FILE.write_text(json.dumps([asdict(c) for c in chunks], indent=1, ensure_ascii=False))
+    STAMP_FILE.write_text(stamp())
     tokens = [c.tokens for c in chunks]
     return {
         "documents": len(current),
@@ -83,14 +94,8 @@ class VectorStore:
         self.speller = Speller([c.embedding_text for c in self.chunks], embedder().tokenizer.get_vocab())
 
     def _load(self) -> None:
-        if not (INDEX_FILE.exists() and CHUNKS_FILE.exists()):
+        if not STAMP_FILE.exists() or STAMP_FILE.read_text() != stamp():
             build_index()
-        self._read()
-        if self.index.ntotal != len(searchable(self.chunks)):       # saved by an older version of this code
-            build_index()
-            self._read()
-
-    def _read(self) -> None:
         self.index = faiss.read_index(str(INDEX_FILE))
         self.chunks = [Chunk(**c) for c in json.loads(CHUNKS_FILE.read_text())]
 

@@ -38,7 +38,7 @@ def with_context(question: str, chunks: list[Chunk]) -> str:
 def generate(system_prompt: str, message: str) -> tuple[str, str]:
     """Return (answer, the model version that Google says produced it)."""
     if not api_key():
-        raise LLMError("GEMINI_API_KEY is not set. Copy .env.example to .env and add a key.")
+        raise LLMError("GEMINI_API_KEY is not set. On Streamlit Cloud add it under Settings > Secrets; on a laptop add it to .env.")
     try:
         client = genai.Client(api_key=api_key(), http_options=types.HttpOptions(
             timeout=12_000, retry_options=types.HttpRetryOptions(attempts=2, http_status_codes=[500, 502, 503, 504])))
