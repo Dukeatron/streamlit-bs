@@ -42,10 +42,11 @@ def show_sources(reply: bot.Reply, label: str) -> None:
 
 
 def show(reply: bot.Reply) -> None:
-    if reply.status == bot.ERROR and reply.sources:
+    passages = [chunk for chunk, score in reply.sources[:2] if score >= config.FALLBACK_THRESHOLD]
+    if reply.status == bot.ERROR and passages:
         # Gemini failed, but the search worked: show the guest the hotel's own words instead.
         st.markdown("Here is what the hotel's documents say:")
-        for chunk, _ in reply.sources[:2]:
+        for chunk in passages:
             st.markdown(f"**{chunk.section}** · {chunk.file}")
             st.markdown(chunk.text.replace("\n", "  \n"))
         st.caption("Still unsure? Dial 0 for the front desk.")

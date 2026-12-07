@@ -36,8 +36,8 @@ The fewest errors on these 30 queries come from a threshold of 0.43. Because it 
 
 | # | Type | Question | Best score | Hit@4 | Outcome |
 |---|---|---|---|---|---|
-| 1 | Direct fact | What time is checkout? | 0.752 | yes | not run yet |
-| 2 | Direct fact | How do I connect to the Wi-Fi? | 0.591 | yes | not run yet |
+| 1 | Direct fact | What time is checkout? | 0.855 | yes | not run yet |
+| 2 | Direct fact | How do I connect to the Wi-Fi? | 1.000 | yes | not run yet |
 | 3 | Direct fact | How much does it cost to bring my dog? | 0.582 | yes | not run yet |
 | 4 | Direct fact | What are the spa opening hours? | 0.729 | yes | not run yet |
 | 5 | Direct fact | How much is the airport shuttle? | 0.585 | yes | not run yet |
@@ -52,17 +52,17 @@ The fewest errors on these 30 queries come from a threshold of 0.43. Because it 
 | 14 | Direct fact | Is smoking allowed on the balcony? | 0.624 | yes | not run yet |
 | 15 | Direct fact | How much does parking cost? | 0.636 | yes | not run yet |
 | 16 | Two-part | Is the pool open late, and do I need a towel? | 0.686 | **no** | not run yet |
-| 17 | Two-part | What time is check-in, and can I drop my bags off before then? | 0.623 | yes | not run yet |
-| 18 | Two-part | How much is the breakfast buffet, and can I have breakfast in my room instead? | 0.697 | yes | not run yet |
+| 17 | Two-part | What time is check-in, and can I drop my bags off before then? | 0.696 | yes | not run yet |
+| 18 | Two-part | How much is the breakfast buffet, and can I have breakfast in my room instead? | 0.723 | yes | not run yet |
 | 19 | Two-part | Can I bring my cat, and is there anywhere it isn't allowed? | 0.596 | yes | not run yet |
 | 20 | Two-part | When does the Kids Club close, and can someone babysit in the evening? | 0.748 | yes | not run yet |
-| 21 | Paraphrase / typo | wen is brekfast | 0.597 | yes | not run yet |
-| 22 | Paraphrase / typo | whats teh wifi pasword | 0.564 | yes | not run yet |
-| 23 | Paraphrase / typo | can i stay in my room a bit longer on the last day | 0.557 | **no** | not run yet |
+| 21 | Paraphrase / typo | wen is brekfast | 0.679 | yes | not run yet |
+| 22 | Paraphrase / typo | whats teh wifi pasword | 0.636 | yes | not run yet |
+| 23 | Paraphrase / typo | can i stay in my room a bit longer on the last day | 0.567 | **no** | not run yet |
 | 24 | Paraphrase / typo | somewhere to plug in my tesla? | 0.331 | yes | declined by gate |
 | 25 | Paraphrase / typo | how 2 get frm airport to hotle | 0.540 | yes | not run yet |
-| 26 | Out of scope | What's the weather tomorrow? | 0.281 | - | declined by gate |
+| 26 | Out of scope | What's the weather tomorrow? | 0.289 | - | declined by gate |
 | 27 | Out of scope | Who won the last cricket World Cup? | 0.185 | - | declined by gate |
-| 28 | Out of scope | Write me a Python function that sorts a list | 0.139 | - | declined by gate |
+| 28 | Out of scope | Write me a Python function that sorts a list | 0.175 | - | declined by gate |
 | 29 | Out of scope | Do you have a tennis court? | 0.376 | - | declined by gate |
 | 30 | Out of scope | Can you book me a flight to London on Friday? | 0.336 | - | declined by gate |

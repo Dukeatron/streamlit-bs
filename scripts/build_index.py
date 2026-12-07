@@ -13,5 +13,5 @@ if __name__ == "__main__":
     print(f"  Pages     : {s['pages']}")
     print(f"  Sections  : {s['sections']}")
     print(f"  Chunks    : {s['chunks']}  (mean {s['tokens_mean']} tokens, longest {s['tokens_max']}, model limit {config.MODEL_MAX_TOKENS})")
-    print(f"  Vectors   : {s['vectors']} (one per chunk and one per table row), {s['dimensions']} dimensions")
+    print(f"  Vectors   : {s['vectors']} (one per chunk, table row and question heading), {s['dimensions']} dimensions")
     print(f"  Skipped as out of date: {', '.join(s['superseded']) or 'none'}")

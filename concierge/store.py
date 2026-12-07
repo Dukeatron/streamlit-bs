@@ -35,9 +35,11 @@ def embed(texts: list[str]) -> np.ndarray:
 
 def searchable(chunks: list[Chunk]) -> list[tuple[str, int]]:
     """Every text to embed, with the position of the chunk it leads to: each whole chunk, then each
-    table row. One vector for a whole menu is too diluted to match "how much is a beer"."""
+    table row and each heading that is a question. A vector for a whole menu is too diluted to match
+    "how much is a beer", and one for a whole FAQ answer is too diluted to match "i'm hungry"."""
     whole = [(c.embedding_text, i) for i, c in enumerate(chunks)]
-    return whole + [(row, i) for i, c in enumerate(chunks) for row in c.table_rows]
+    rows = [(row, i) for i, c in enumerate(chunks) for row in c.table_rows]
+    return whole + rows + [(c.section, i) for i, c in enumerate(chunks) if c.section.endswith("?")]
 
 
 def make_index(chunks: list[Chunk]) -> faiss.Index:

@@ -37,7 +37,7 @@ def test_keep_latest_version_only():
 def test_real_documents_are_clean():
     current, superseded = load_documents(config.DOCUMENTS_DIR)
     assert [d.file for d in superseded] == ["pet-policy-2024.pdf"]
-    assert len(current) == 10
+    assert len(current) == 11
     everything = "\n".join(t for d in current for s in d.sections for _, t in s.blocks)
     for leftover in ["Page 1 of", "SYNTHETIC DOCUMENT", "Document ID", "Rs.", "/-"]:
         assert leftover not in everything

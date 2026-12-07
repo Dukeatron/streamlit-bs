@@ -53,7 +53,7 @@ class Speller:
             return SHORTHAND[w]
         if len(w) < 3 or not w.isalpha() or self.knows(w):
             return word
-        limit = 1 if len(w) < 5 else 2
+        limit = 1 if len(w) < 6 else 2      # two changes to a short word make a different word: tesla -> tea
         best = None
         for candidate, uses in self.hotel.items():
             if len(candidate) < 3 or (d := distance(w, candidate, limit)) > limit:

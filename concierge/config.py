@@ -22,6 +22,10 @@ TOP_K = 4
 STARTING_THRESHOLD = 0.45
 THRESHOLD = 0.39
 
+# If Gemini fails, show the guest only passages at least this similar. Between this and THRESHOLD a
+# match can be unrelated: "where can I sleep tonight" once matched the bar at 0.43.
+FALLBACK_THRESHOLD = 0.50
+
 # Generation.
 # The report specifies Gemini 2.5 Flash at temperature 0.1. Google retired that model on
 # 1 December 2026: requests to "gemini-2.5-flash" are now silently answered by

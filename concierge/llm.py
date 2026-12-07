@@ -40,7 +40,8 @@ def generate(system_prompt: str, message: str) -> tuple[str, str]:
     if not api_key():
         raise LLMError("GEMINI_API_KEY is not set. Copy .env.example to .env and add a key.")
     try:
-        client = genai.Client(api_key=api_key(), http_options=types.HttpOptions(timeout=12_000))
+        client = genai.Client(api_key=api_key(), http_options=types.HttpOptions(
+            timeout=12_000, retry_options=types.HttpRetryOptions(attempts=2, http_status_codes=[500, 502, 503, 504])))
         response = client.models.generate_content(
             model=config.GEMINI_MODEL,
             contents=message,

@@ -44,6 +44,13 @@ def test_price_questions_pass_the_gate_and_find_the_price(store, question, secti
     assert results[0][1] >= config.THRESHOLD and section in [c.section for c, _ in results]
 
 
+@pytest.mark.parametrize("question", ["where i can sleep?", "where can I sleep tonight", "wher can i slep", "i want to sleep"])
+def test_sleep_questions_lead_to_rooms_not_the_bar(store, question):
+    results = store.search(question)
+    assert results[0][0].file == "rooms-and-suites.pdf" and results[0][1] >= config.FALLBACK_THRESHOLD
+    assert not {c.section for c, _ in results} & {"Drinks", "Restaurants and bars at a glance", "Lantern Bar"}
+
+
 def test_search_never_repeats_a_chunk(store):
     for q in ["room service drinks", "spa massage prices", "how much is laundry"]:
         assert len({c.id for c, _ in store.search(q)}) == 4

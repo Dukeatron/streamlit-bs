@@ -49,3 +49,18 @@ There are three meeting rooms on the mezzanine, seating 10, 24 and 60 people. Th
 
 ## What does the hotel do for the environment?
 Solar panels heat the swimming pool, rainwater is used in the gardens, and bathroom toiletries come in refillable bottles. Guests who decline room cleaning for a day may choose a drink voucher worth Rs. 200 or a donation of the same value to a beach clean-up charity.
+
+## I'm hungry. Where can I eat?
+The Orangery on the ground floor is open all day from 6:30am to 10:30pm. Harbour Grill, Saffron Court, the Pool Cafe and Lantern Bar also serve food or drinks at set hours. At any time of the day or night, dial 6 for room service.
+
+## Where is the nearest toilet?
+Every guest room has its own toilet. Public toilets and restrooms are on the ground floor beside the lobby lifts, on the mezzanine, and by the rooftop pool. The accessible toilet is on the ground floor.
+
+## I'm bored. What is there to do?
+In the hotel you can swim in the rooftop pool, use the fitness centre, book a spa treatment, or visit the games room and library. Children can join the Kids Club. The front desk can suggest museums, beaches and walks nearby.
+
+## Where can I work or study?
+Every room has a desk and free Wi-Fi. The business centre on the mezzanine is open from 7am to 10pm, with computers, a printer and two quiet booths for video calls. Meeting rooms can be hired.
+
+## Something in my room is broken. What should I do?
+If the television, air conditioning, lights, hot water or anything else is not working, or your room is too hot or too cold, dial 0. Maintenance staff are on duty 24 hours a day. If it cannot be repaired, you will be offered another room.

@@ -69,6 +69,12 @@ def test_llm_failure_shows_the_hotel_documents(app):
     assert "AureliaGuest" in page(at) and "Dial 0" in page(at) and "limit reached" in page(at)
 
 
+def test_llm_failure_never_shows_a_weak_match(app, monkeypatch):
+    monkeypatch.setattr(config, "FALLBACK_THRESHOLD", 1.01)
+    at = app(error="limit reached").chat_input[0].set_value("How do I connect to the Wi-Fi?").run()
+    assert "dial 0" in at.error[0].value and "documents say" not in page(at)
+
+
 def test_error_state(app, monkeypatch):
     def broken(self, question):
         raise RuntimeError("no index")

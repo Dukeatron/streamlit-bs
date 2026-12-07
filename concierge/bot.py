@@ -1,4 +1,5 @@
 """Steps 2 to 4 joined together: question in, reply out."""
+import logging
 from dataclasses import dataclass, field
 
 from . import config, llm, smalltalk
@@ -57,6 +58,7 @@ class Concierge:
         try:
             text, model = self.generate(llm.PROMPT_V3, message)
         except llm.LLMError as e:
+            logging.getLogger(__name__).warning("Gemini failed on %r: %s", question, e)     # shows in the terminal
             return Reply(ERROR, "", sources, error=str(e))
         if is_decline(text):
             return Reply(DECLINED_BY_LLM, config.DECLINE_MESSAGE, sources, model)

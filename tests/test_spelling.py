@@ -27,7 +27,7 @@ def test_typos_are_fixed(store, typed, fixed):
 
 
 @pytest.mark.parametrize("question", [
-    "What time is checkout?", "Is the Wi-Fi free?", "Are there any restaurant timings?", "Who won the last cricket World Cup?",
+    "What time is checkout?", "somewhere to plug in my tesla?", "Is the Wi-Fi free?", "Are there any restaurant timings?", "Who won the last cricket World Cup?",
     "Write me a Python function that sorts a list", "Do you have a tennis court?", "Late checkout until 2pm, INR 1,500?",
 ])
 def test_correct_spelling_is_left_alone(store, question):
